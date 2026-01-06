@@ -1,0 +1,171 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/27/2025 8:24:56 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-O5KCUQI"
+  DTS:CreatorName="DESKTOP-O5KCUQI\javie"
+  DTS:DTSID="{F0547244-914A-4FA2-886A-CA149CFCE8F5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="3082"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{622611C6-6CDA-4102-8943-52283F18CA0E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Administrador de conexiones FTP]"
+      DTS:CreationName="FTP"
+      DTS:DTSID="{4292632D-1759-4C86-BF08-2F9A9D67D663}"
+      DTS:ObjectName="Administrador de conexiones FTP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="ftp.drivehq.com:21">
+          <DTS:FtpConnection
+            DTS:ServerName="ftp.drivehq.com"
+            DTS:ServerUserName="jgl7trabajo"
+            DTS:UsePassiveMode="True">
+            <DTS:Property
+              DTS:Name="ServerPassword"
+              Sensitive="1"
+              Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAZEHPk2pjqEKk1ZTburQLqgAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAA9VmvqvUS5hGTzG/kTeH3FhXNnjTyxVbndC7S0RHAmSgAAAAAOgAAAAAIAACAAAACz//vG74KvPH4jfTgihkUjkvDLEth53HxWPklt0weiICAAAACbYw620YMcMbJ8c4Y9eS1ySmL2H8eLJQ3SXfVqshuTI0AAAABv2yqLrQG+hQT+SSp02yjrZ0XjQ95K+7LB5nY6eG0HFQ/a+00zRyD9Sj/D483H22lbf2MVOxe6s9xur1YPPkjv</DTS:Property>
+          </DTS:FtpConnection>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Streaming+Data.csv]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{FD56566A-25B5-443D-8117-EBE87A2B9E33}"
+      DTS:ObjectName="Streaming+Data.csv">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="C:\Users\javie\Javi_Nuevo\UDEMY\SQLServer\TareaFTP\Streaming+Data.csv" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[TareaFTP]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{CDDD1E0D-1CBC-42ED-82C6-87DB27F9C5A6}"
+      DTS:ObjectName="TareaFTP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:FileUsageType="2"
+          DTS:ConnectionString="C:\Users\javie\Javi_Nuevo\UDEMY\SQLServer\TareaFTP" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DESCARGAR ARCHIVO TXT"
+      DTS:CreationName="Microsoft.FtpTask"
+      DTS:Description="Tarea FTP"
+      DTS:DTSID="{488345FF-D0E5-463D-82DF-A56C7969A815}"
+      DTS:ExecutableType="Microsoft.FtpTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DESCARGAR ARCHIVO TXT"
+      DTS:TaskContact="FTP Task; Microsoft Corporation; SQL Server 2025; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FtpData
+          ConnectionName="{4292632D-1759-4C86-BF08-2F9A9D67D663}"
+          TaskOperationType="Receive"
+          TaskLocalPath="TareaFTP"
+          TaskRemotePath="/My Documents/SampleText.txt"
+          TaskOverwriteDest="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ENVIAR ARCHIVO CSV"
+      DTS:CreationName="Microsoft.FtpTask"
+      DTS:Description="Tarea FTP"
+      DTS:DTSID="{AC43B03D-FF9D-4EA0-A68B-34DA2142DDED}"
+      DTS:ExecutableType="Microsoft.FtpTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ENVIAR ARCHIVO CSV"
+      DTS:TaskContact="FTP Task; Microsoft Corporation; SQL Server 2025; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FtpData
+          ConnectionName="{4292632D-1759-4C86-BF08-2F9A9D67D663}"
+          TaskLocalPath="Streaming+Data.csv"
+          TaskRemotePath="/My Documents"
+          TaskOverwriteDest="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{22BAB929-6296-4A0D-A2A6-19B5382183A5}"
+      DTS:From="Package\ENVIAR ARCHIVO CSV"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DESCARGAR ARCHIVO TXT" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="191.2,41.6"
+          Id="Package\ENVIAR ARCHIVO CSV"
+          TopLeft="352.49998074025,77.9999994575978" />
+        <NodeLayout
+          Size="216.8,41.6"
+          Id="Package\DESCARGAR ARCHIVO TXT"
+          TopLeft="379.166645949914,227.066665087673" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="448.09998074025,119.599999457598">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="39.4666652096643,107.466665630076"
+              Start="0,0"
+              End="39.4666652096643,99.9666656300757">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.7333328150379" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,49.7333328150379"
+                    Point2="0,53.7333328150379"
+                    Point3="4,53.7333328150379" />
+                  <mssgle:LineSegment
+                    End="35.4666652096643,53.7333328150379" />
+                  <mssgle:CubicBezierSegment
+                    Point1="35.4666652096643,53.7333328150379"
+                    Point2="39.4666652096643,53.7333328150379"
+                    Point3="39.4666652096643,57.7333328150379" />
+                  <mssgle:LineSegment
+                    End="39.4666652096643,99.9666656300757" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

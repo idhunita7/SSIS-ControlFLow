@@ -1,0 +1,239 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/25/2025 10:37:56 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-O5KCUQI"
+  DTS:CreatorName="DESKTOP-O5KCUQI\javie"
+  DTS:DTSID="{F9FA32FF-0C9D-4387-88E5-664EF09A8DC3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="3082"
+  DTS:ObjectName="TareaEjecutarSQL"
+  DTS:PackageType="5"
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{9B7615D1-AEED-4236-AE5F-27459FA24390}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Administrador de conexiones SSIS para OLE DB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{0C63EF73-401D-44AC-A75B-DDEBE83E1D13}"
+      DTS:ObjectName="Administrador de conexiones SSIS para OLE DB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-O5KCUQI.sa]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{DBEB15E3-F26D-437E-8D79-9210699B76F1}"
+      DTS:ObjectName="DESKTOP-O5KCUQI.sa">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-O5KCUQI;User ID=sa;Provider=MSOLEDBSQL.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-Package-{DBEB15E3-F26D-437E-8D79-9210699B76F1}DESKTOP-O5KCUQI.sa;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAZEHPk2pjqEKk1ZTburQLqgAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAByYMPy/t0IFsSNkibnlC+2juRJIeTUxA2p/8ZXHwLANgAAAAAOgAAAAAIAACAAAAC/I9Yp4HnYqSs9JDio8aasQk41acIgAdgJhdTmJvVsXCAAAAAQO2t2RuF00cIRZ0+wt+9ZWgPwpmwH39ua7kiXJlm/3kAAAABTD9X/YsK9X6BUka4gwEwauTjvaFhCz9bZ9cSa4dodTCaKEhtcmMlrSi4HyTxfjztYG6h0aDshPbEewP+xtPaH</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{84A58D65-89F6-4BD8-A204-524EF7567725}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CustomerID">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Actualizar pais a partir del customerid"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{C930D500-679D-406F-A832-7EE5711D9B05}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualizar pais a partir del customerid"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{DBEB15E3-F26D-437E-8D79-9210699B76F1}"
+          SQLTask:SqlStatementSource="USE NORTHWND;&#xA;UPDATE dbo.Customers&#xA; SET Country='France'&#xA; WHERE CustomerID='ALFKI';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Actualizar pais France a Francia de la tabla Customers"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{A467098E-E626-4D6E-8F6B-BDA0AE6862A8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualizar pais France a Francia de la tabla Customers"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{DBEB15E3-F26D-437E-8D79-9210699B76F1}"
+          SQLTask:SqlStatementSource="USE NORTHWND;&#xA;UPDATE Customers&#xA;SET Country='Francia'&#xA;WHERE CustomerID=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::CustomerID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Obteniendo el customerid a partir del country y del contactname"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{C0CA9E43-C591-40B2-B2E9-9D458A8A74CD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Obteniendo el customerid a partir del country y del contactname"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{DBEB15E3-F26D-437E-8D79-9210699B76F1}"
+          SQLTask:SqlStatementSource="USE NORTHWND;&#xA;SELECT CUSTOMERID FROM Customers&#xA; WHERE Country='France'and ContactName='Maria Anders'"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::CustomerID" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{20AE22DB-CD02-4543-99A7-459C1D209F8C}"
+      DTS:From="Package\Actualizar pais a partir del customerid"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Obteniendo el customerid a partir del country y del contactname" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{2E7688B9-DE47-47A7-A389-9FC7BD198C0B}"
+      DTS:From="Package\Obteniendo el customerid a partir del country y del contactname"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Actualizar pais France a Francia de la tabla Customers" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="224,71.2"
+          Id="Package\Actualizar pais a partir del customerid"
+          TopLeft="296.666650457515,46.7999996745586" />
+        <NodeLayout
+          Size="372.8,41.6"
+          Id="Package\Obteniendo el customerid a partir del country y del contactname"
+          TopLeft="317.499982652566,176.799998770555" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="408.666650457515,117.999999674559">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="95.2333321950503,58.7999990959964"
+              Start="0,0"
+              End="95.2333321950503,51.2999990959964">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.3999995479982" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.3999995479982"
+                    Point2="0,29.3999995479982"
+                    Point3="4,29.3999995479982" />
+                  <mssgle:LineSegment
+                    End="91.2333321950503,29.3999995479982" />
+                  <mssgle:CubicBezierSegment
+                    Point1="91.2333321950503,29.3999995479982"
+                    Point2="95.2333321950503,29.3999995479982"
+                    Point3="95.2333321950503,33.3999995479982" />
+                  <mssgle:LineSegment
+                    End="95.2333321950503,51.2999990959964" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="331.2,41.6"
+          Id="Package\Actualizar pais France a Francia de la tabla Customers"
+          TopLeft="349.166647589042,276.466664744152" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="503.899982652566,218.399998770555">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-69.5333350635237,58.0666659735971"
+              Start="0,0"
+              End="-69.5333350635237,50.5666659735971">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.0333329867985" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.0333329867985"
+                    Point2="0,29.0333329867985"
+                    Point3="-4,29.0333329867985" />
+                  <mssgle:LineSegment
+                    End="-65.5333350635237,29.0333329867985" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-65.5333350635237,29.0333329867985"
+                    Point2="-69.5333350635237,29.0333329867985"
+                    Point3="-69.5333350635237,33.0333329867985" />
+                  <mssgle:LineSegment
+                    End="-69.5333350635237,50.5666659735971" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
